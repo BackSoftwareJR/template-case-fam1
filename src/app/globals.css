@@ -1,0 +1,274 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --container-screen-xl: 75rem;
+  --container-screen-2xl: 83.75rem;
+
+  --shadow-cause-shadow: 0px 4px 17px 0px #00000008;
+  --shadow-linckedin: 0px 19px 30px 0px #00000033;
+  --shadow-manage-shadow: 0px 4px 5px 1px #c1c1c159;
+  --shadow-testimonial: 0px 5px 10px 0px #5968760d;
+
+  --transition-duration-150: 150ms;
+
+  --spacing-25: 35.625rem;
+  --spacing-29: 28rem;
+  --spacing-45: 45rem;
+  --spacing-50: 50rem;
+  --spacing-51: 54.375rem;
+  --spacing-85: 21rem;
+  --spacing-94: 22.5rem;
+  --spacing-120: 120rem;
+  --spacing-6_25: 6.25rem;
+  --spacing-70\%: 70%;
+  --spacing-40\%: 40%;
+  --spacing-30\%: 30%;
+  --spacing-80\%: 80%;
+  --spacing-8_5: 8.5rem;
+  --spacing-3_75: 3.75rem;
+
+  --inset-5\%: 5%;
+  --inset-35\%: 35%;
+
+  --z-index-1: 1;
+  --z-index-2: 2;
+  --z-index-999: 999;
+
+  --color-primary: #0066ff;
+  --color-purple: #1e013a;
+  --color-grey: #f4f5f6;
+  --color-border: #dbdbdb;
+  --color-darkmode: #00224a;
+  --color-deep-slate: #02398a;
+
+  --text-80: 5rem;
+  --text-65: 4.063rem;
+
+  --blur-220: 220px;
+  --blur-400: 400px;
+
+  --background-image-faq-bg: url('/images/faq/swirl.png');
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  section {
+    @apply py-20;
+  }
+
+  h1 {
+    @apply text-black text-6xl sm:text-80 font-bold sm:leading-24 leading-20;
+  }
+
+  h2 {
+    @apply text-black text-5xl lg:text-65 font-bold;
+  }
+
+  h3 {
+    @apply text-black text-4xl lg:text-6xl font-semibold;
+  }
+
+  h4 {
+    @apply text-black text-3xl lg:text-4xl font-semibold;
+  }
+
+  h5 {
+    @apply text-black text-2xl font-semibold;
+  }
+
+  h6 {
+    @apply text-black text-xl;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+.bg-joinus {
+  background-image: url('/images/joinus/horn.svg'),
+    url('/images/joinus/paint.svg');
+  background-repeat: no-repeat, no-repeat;
+  background-position: 90% 100%, 2% 18%;
+}
+
+@keyframes showcase-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.showcase-track {
+  animation: showcase-scroll 90s linear infinite;
+  will-change: transform;
+}
+
+.showcase-track.is-paused {
+  animation-play-state: paused;
+}
+
+/* ─── Hero animations ─────────────────────────────────────────── */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  35%       { transform: translateY(-14px) rotate(0.6deg); }
+  65%       { transform: translateY(-8px) rotate(-0.4deg); }
+}
+
+@keyframes hero-blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(24px, -18px) scale(1.06); }
+  70%       { transform: translate(-12px, 12px) scale(0.96); }
+}
+
+@keyframes hero-badge-pop {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero-badge   { animation: hero-badge-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both; }
+.hero-line-1  { animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+.hero-line-2  { animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+.hero-sub     { animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both; }
+.hero-ctas    { animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both; }
+.hero-img-wrap { animation: hero-fade-up 0.8s  cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+.hero-img-float { animation: hero-float 6s ease-in-out 1s infinite; }
+.hero-blob    { animation: hero-blob 9s ease-in-out infinite; }
+
+/* ─── AboutUs / La Nostra Filosofia ──────────────────────────── */
+@keyframes about-fade-up {
+  from { opacity: 0; transform: translateY(44px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes about-float-a {
+  0%,100% { transform: translateY(0px); }
+  50%     { transform: translateY(-10px); }
+}
+@keyframes about-float-b {
+  0%,100% { transform: translateY(-5px); }
+  50%     { transform: translateY(7px); }
+}
+@keyframes about-float-c {
+  0%,100% { transform: translateY(3px); }
+  50%     { transform: translateY(-8px); }
+}
+@keyframes about-icon-spin {
+  0%,100% { transform: scale(1) rotate(0deg); }
+  50%     { transform: scale(1.1) rotate(6deg); }
+}
+
+.about-title { opacity: 0; }
+.about-card  { opacity: 0; }
+
+.about-title.is-visible {
+  animation: about-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both;
+}
+.about-card-0.is-visible {
+  animation: about-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.08s both,
+             about-float-a 5.5s ease-in-out 0.9s infinite;
+}
+.about-card-1.is-visible {
+  animation: about-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.22s both,
+             about-float-b 6.5s ease-in-out 1.4s infinite;
+}
+.about-card-2.is-visible {
+  animation: about-fade-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.36s both,
+             about-float-c 7s ease-in-out 1.8s infinite;
+}
+.about-card-icon {
+  animation: about-icon-spin 4s ease-in-out infinite;
+}
+.about-card-icon-b { animation-delay: -1.5s; animation-duration: 5s; }
+.about-card-icon-c { animation-delay: -3s;   animation-duration: 4.5s; }
+
+/* ─── ExpandableGallery — pure CSS, no JS re-renders on hover ─── */
+.gallery-strip {
+  display: flex;
+  gap: 8px;
+}
+
+.gallery-strip .gallery-item {
+  flex: 1 1 0;
+  will-change: flex-basis;
+  transition:
+    flex 360ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-strip:hover .gallery-item {
+  flex: 0.42 1 0;
+}
+
+.gallery-strip .gallery-item:hover {
+  flex: 2.8 1 0 !important;
+}
+
+.gallery-item .gallery-img {
+  transition: transform 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: scale(1);
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.07) !important;
+}
+
+.gallery-item .gallery-overlay {
+  opacity: 0.08;
+  transition: opacity 300ms ease;
+}
+
+.gallery-strip:hover .gallery-item .gallery-overlay {
+  opacity: 0.42;
+}
+
+.gallery-strip .gallery-item:hover .gallery-overlay {
+  opacity: 0 !important;
+}
+
+.gallery-item .gallery-caption {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.gallery-item:hover .gallery-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Video overlay — fades over the still image on hover */
+.gallery-item .gallery-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  will-change: opacity;
+}
